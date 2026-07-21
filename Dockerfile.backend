@@ -1,0 +1,31 @@
+# Estágio de build
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+
+# Copiar arquivos de projeto .csproj para restore
+COPY ["LojaD.Domain/LojaD.Domain.csproj", "LojaD.Domain/"]
+COPY ["LojaD.Application/LojaD.Application.csproj", "LojaD.Application/"]
+COPY ["LojaD.Infrastructure/LojaD.Infrastructure.csproj", "LojaD.Infrastructure/"]
+COPY ["LojaD.API/LojaD.API.csproj", "LojaD.API/"]
+COPY ["LojaD.Tests/LojaD.Tests.csproj", "LojaD.Tests/"]
+COPY ["LojaD.sln", "./"]
+
+RUN dotnet restore
+
+# Copiar todo o resto e fazer o build
+COPY . .
+WORKDIR "/src/LojaD.API"
+RUN dotnet build -c Release -o /app/build
+
+# Estágio de publicação
+FROM build AS publish
+RUN dotnet publish -c Release -o /app/publish /p:UseAppHost=false
+
+# Estágio final de runtime
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+
+# Expor portas HTTP internas do container .NET 8+ / 9.0 (porta padrão é 8080)
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "LojaD.API.dll"]

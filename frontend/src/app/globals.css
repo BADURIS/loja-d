@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF8F5;
+  --background-sec: #F4EFE8;
+  --foreground: #111111;
+  --card: #FFFFFF;
+  --beige-premium: #E8DCCF;
+  --rose-elegante: #D79AA5;
+  --rose-escuro: #C97E8B;
+  --dourado: #C8A46A;
+  --cinza: #666666;
+  --border: #ECECEC;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-background-sec: var(--background-sec);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-brand-beige: var(--beige-premium);
+  --color-brand-rose: var(--rose-elegante);
+  --color-brand-rose-dark: var(--rose-escuro);
+  --color-brand-gold: var(--dourado);
+  --color-brand-grey: var(--cinza);
+  --color-brand-border: var(--border);
+
+  --font-cormorant: var(--font-cormorant-garamond);
+  --font-playfair: var(--font-playfair-display);
+  --font-inter: var(--font-inter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom scrollbar matching premium style */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--beige-premium);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rose-elegante);
+}

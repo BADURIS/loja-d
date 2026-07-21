@@ -1,0 +1,9 @@
+using System.Threading.Tasks;
+
+namespace LojaD.Application.Interfaces
+{
+    public interface IEventBus
+    {
+        Task PublishAsync<T>(T @event) where T : class;
+    }
+}
